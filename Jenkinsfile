@@ -12,7 +12,7 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo 'Installing dependencies...'
-                bat 'pip install -r requirements.txt'
+                bat 'pip install -r requirements.txt --ignore-installed pywin32'
             }
         }
 
@@ -33,7 +33,7 @@ pipeline {
         stage('Deploy Container') {
             steps {
                 echo 'Deploying container...'
-                bat 'docker run -d -p 8000:8000 --name loan-container loan-api'
+                bat 'docker run -d -p 8000:8000 --name loan-container loan-api || echo Container already running'
             }
         }
 
